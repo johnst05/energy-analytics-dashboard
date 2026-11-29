@@ -79,7 +79,7 @@ forecast_error = (df['intensity_actual'] - df['intensity_forecast']).abs().mean(
 k1.metric("Avg Carbon Intensity", f"{avg:.0f} gCO₂/kWh")
 k2.metric("Cleanest Period",      f"{low} gCO₂/kWh")
 k3.metric("Dirtiest Period",      f"{high} gCO₂/kWh")
-k4.metric("Forecast Accuracy",    f"±{forecast_error:.1f} gCO₂/kWh")
+k4.metric("Mean Absolute Forecast Error", f"{forecast_error:.1f} gCO₂/kWh")
 
 st.markdown("---")
 
