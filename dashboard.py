@@ -47,11 +47,6 @@ date_range = st.sidebar.date_input(
     max_value=max_date
 )
 
-if len(date_range) == 2:
-    start, end = date_range
-    df = df[(df['time_from'].dt.date >= start) & (df['time_from'].dt.date <= end)]
-    dg = dg[(dg['time_from'].dt.date >= start) & (dg['time_from'].dt.date <= end)]
-
 st.sidebar.markdown("---")
 st.sidebar.markdown("**Intensity Guide**")
 st.sidebar.markdown("🟢 Very Low  < 50")
@@ -63,6 +58,13 @@ st.sidebar.markdown("🔴 High      > 200")
 # HEADER
 # ─────────────────────────────────────────
 st.title("⚡ UK Grid Carbon Intelligence")
+if len(date_range) != 2:
+    st.info("Select a start and end date to see the dashboard.")
+    st.stop()
+
+start, end = date_range
+df = df[(df['time_from'].dt.date >= start) & (df['time_from'].dt.date <= end)]
+dg = dg[(dg['time_from'].dt.date >= start) & (dg['time_from'].dt.date <= end)]
 st.caption(f"Showing {len(df)} half-hour intervals · {df['time_from'].dt.date.min()} to {df['time_from'].dt.date.max()}")
 st.markdown("---")
 
